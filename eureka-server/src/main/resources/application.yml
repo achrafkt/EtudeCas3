@@ -1,0 +1,20 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    # Le serveur ne s'enregistre pas lui-même et ne récupère pas de registre
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # TP en local : on désactive le mode "self-preservation" pour voir
+    # rapidement disparaître une instance arrêtée (scénarios de panne).
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 5000
+    response-cache-update-interval-ms: 3000

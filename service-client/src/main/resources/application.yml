@@ -1,0 +1,47 @@
+server:
+  port: ${PORT:8082}
+  tomcat:
+    threads:
+      max: 200
+    accept-count: 1000
+
+spring:
+  application:
+    name: service-client
+  profiles:
+    # Remplacé au build par Maven : "eureka" (défaut) ou "consul" (-Pconsul)
+    active: '@discovery.mode@'
+  cloud:
+    openfeign:
+      # Feign utilise Apache HttpClient 5 (feign-hc5) avec le même pool que les 2 autres clients
+      httpclient:
+        hc5:
+          enabled: true
+        max-connections: ${http.max-connections}
+        max-connections-per-route: ${http.max-connections}
+      client:
+        config:
+          default:
+            # Feign 的超时时间与 RestTemplate、WebClient 保持一致（连接 2 秒，读取 5 秒）
+            connect-timeout: ${http.connect-timeout-ms}
+            read-timeout: ${http.read-timeout-ms}
+
+# Timeouts communs aux 3 clients HTTP
+http:
+  connect-timeout-ms: 2000
+  read-timeout-ms: 5000
+  max-connections: 500
+
+# Nom logique du service appelé (résolu par Eureka / Consul / liste statique)
+car:
+  service:
+    name: service-voiture
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always

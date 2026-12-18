@@ -1,0 +1,13 @@
+target/
+dist/
+logs/
+*.log
+*.pid
+*.jtl
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+EtudeCas3-Prompt.txt

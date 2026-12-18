@@ -1,0 +1,8 @@
+# Mode "URL fixe" (test A1/A2, sans serveur de découverte)
+eureka:
+  client:
+    enabled: false
+spring:
+  cloud:
+    consul:
+      enabled: false

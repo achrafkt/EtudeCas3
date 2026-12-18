@@ -1,0 +1,12 @@
+﻿### A1 - service-voiture (URL fixe)
+GET http://localhost:8081/api/cars/byClient/1
+{"id":10,"marque":"Toyota","modele":"Yaris","annee":2021,"immatriculation":"12345-A-1","clientId":1}
+
+### A2 - GET http://localhost:8082/api/clients/1/car/rest
+{"id":10,"marque":"Toyota","modele":"Yaris","annee":2021,"immatriculation":"12345-A-1","clientId":1}
+
+### A2 - GET http://localhost:8082/api/clients/1/car/feign
+{"id":10,"marque":"Toyota","modele":"Yaris","annee":2021,"immatriculation":"12345-A-1","clientId":1}
+
+### A2 - GET http://localhost:8082/api/clients/1/car/webclient
+{"id":10,"marque":"Toyota","modele":"Yaris","annee":2021,"immatriculation":"12345-A-1","clientId":1}

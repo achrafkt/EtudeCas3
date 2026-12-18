@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        register: true
+        service-name: ${spring.application.name}
+        instance-id: ${spring.application.name}-${server.port}
+        hostname: localhost
+        prefer-ip-address: false
+        # Health check via Actuator. Consul tourne dans Docker : il joint
+        # le service sur l'hôte via host.docker.internal.
+        health-check-url: http://${CONSUL_CHECK_HOST:host.docker.internal}:${server.port}/actuator/health
+        health-check-interval: 5s
+        health-check-critical-timeout: 30s

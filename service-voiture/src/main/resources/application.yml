@@ -1,0 +1,27 @@
+server:
+  port: ${PORT:8081}
+  tomcat:
+    threads:
+      max: 200
+    # File d'attente TCP plus large pour absorber 500 connexions simultanées
+    accept-count: 1000
+
+spring:
+  application:
+    name: service-voiture
+  profiles:
+    # Remplacé au build par Maven : "eureka" (défaut) ou "consul" (-Pconsul)
+    active: '@discovery.mode@'
+
+# Délai artificiel du endpoint (ms) - étape A1.3
+car:
+  delay-ms: ${CAR_DELAY_MS:20}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
